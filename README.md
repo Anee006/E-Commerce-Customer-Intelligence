@@ -36,13 +36,13 @@ Olist CSVs ➔ Python ETL ➔ MySQL Star Schema ➔ ML / Forecasting ➔ Power B
 ### Tech Stack
 | Layer | Technology |
 |---|---|
-| **Data Storage** | MySQL 8.x |
-| **Data Engineering & ETL** | Python 3.9+, Pandas, SQLAlchemy, PyMySQL |
+| **Data Storage** | MySQL 8.x/ TiDB Cloud |
+| **Data Engineering & ETL** | Python 3.11, Pandas, SQLAlchemy, PyMySQL |
 | **Customer Segmentation** | Scikit-learn (K-Means, PCA) |
 | **Predictive Classification** | Scikit-learn (Random Forest) |
 | **Cross-Sell Mining** | Mlxtend (Apriori Algorithm) |
 | **Time Series Forecasting** | Statsmodels (Holt-Winters ES) |
-| **Deployment & UI** | Streamlit, Plotly, Power BI Desktop |
+| **Deployment & UI** | Streamlit Community Cloud, Plotly, Power BI Desktop |
 
 ---
 
@@ -122,7 +122,7 @@ To verify that all four cluster boundaries function correctly in the Streamlit a
 ### 2. Environment Setup
 ```bash
 # Clone the repository
-git clone [https://github.com/YOUR_USERNAME/E-Commerce-Customer-Intelligence.git](https://github.com/YOUR_USERNAME/E-Commerce-Customer-Intelligence.git)
+git clone https://github.com/Anee006/E-Commerce-Customer-Intelligence.git
 cd E-Commerce-Customer-Intelligence
 
 # Create & activate virtual environment
