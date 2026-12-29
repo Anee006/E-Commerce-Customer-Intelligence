@@ -2,6 +2,7 @@
 
 import os
 import sys
+from pathlib import Path
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 import joblib
@@ -14,6 +15,9 @@ import streamlit as st
 from sqlalchemy import create_engine
 from sklearn.decomposition import PCA
 from src.config import DATABASE_URL
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+MODEL_DIR = PROJECT_ROOT / "saved_models"
 
 st.set_page_config(
     page_title="E-Commerce Customer Intelligence",
@@ -169,19 +173,22 @@ def chart_header(title, subtitle):
 
 @st.cache_resource
 def load_artifacts():
-    scaler = joblib.load("saved_models/rfm_scaler.joblib")
-    kmeans = joblib.load("saved_models/kmeans_rfm.joblib")
-    churn_model = joblib.load("saved_models/churn_rf.joblib")
+    scaler = joblib.load(MODEL_DIR / "rfm_scaler.joblib")
+    kmeans = joblib.load(MODEL_DIR / "kmeans_rfm.joblib")
+    churn_model = joblib.load(MODEL_DIR / "churn_rf.joblib")
+
     try:
-        rules = joblib.load("saved_models/apriori_rules.joblib")
+        rules = joblib.load(MODEL_DIR / "apriori_rules.joblib")
     except Exception:
         rules = None
     return scaler, kmeans, churn_model, rules
 
 try:
     scaler, kmeans, churn_model, rules = load_artifacts()
-except Exception:
-    st.error("Pre-trained model files were not found in `saved_models/`. Run the pipeline scripts first.")
+    
+except Exception as exc:
+    st.error("Unable to load the pre-trained model files from `saved_models/`.")
+    st.exception(exc)
     st.stop()
 
 with st.sidebar:
@@ -304,7 +311,7 @@ elif choice == "RFM Segmentation":
 
     if st.button("Classify Customer Segment", type="primary"):
         try:
-            cluster_mapping = joblib.load("saved_models/rfm_cluster_mapping.joblib")
+            cluster_mapping = joblib.load(MODEL_DIR / "rfm_cluster_mapping.joblib")
             log_inputs = np.array([[np.log1p(recency), np.log1p(frequency), np.log1p(monetary)]])
             scaled_inputs = scaler.transform(log_inputs)
             cluster_id = int(kmeans.predict(scaled_inputs)[0])
@@ -343,7 +350,7 @@ elif choice == "RFM Segmentation":
         log_df = np.log1p(df[["recency", "frequency", "monetary"]].clip(lower=0))
         scaled = scaler.transform(log_df)
         clusters = kmeans.predict(scaled)
-        mapping = joblib.load("saved_models/rfm_cluster_mapping.joblib")
+        mapping = joblib.load(MODEL_DIR / "rfm_cluster_mapping.joblib")
 
         df["Segment"] = [mapping.get(int(c), f"Cluster {c}") for c in clusters]
 
@@ -482,7 +489,7 @@ elif choice == "Sales Forecasting":
     st.markdown('<div class="section-heading">Sales Forecasting</div>', unsafe_allow_html=True)
 
     try:
-        forecast_data = joblib.load("saved_models/sales_forecast.joblib")
+        forecast_data = joblib.load(MODEL_DIR / "sales_forecast.joblib")
         hist_sales = forecast_data["historical_sales"]
         forecast_sales = forecast_data["forecast_sales"]
 
@@ -569,7 +576,7 @@ elif choice == "Model Evaluation Metrics":
     )
 
     try:
-        with open("saved_models/model_evaluation_report.json", "r") as f:
+        with open(MODEL_DIR / "model_evaluation_report.json", "r", encoding="utf-8") as f:
             metrics = json.load(f)
 
         # 1. Random Forest Repeat Purchase Classifier
