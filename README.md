@@ -23,6 +23,8 @@ An end-to-end Machine Learning and Business Intelligence system built on the **O
 ![Sales Forecasting](images/sales%20forecasting.png)
 ![Sales Forecasting Chart](images/sales%20forecasting%20chart.png)
 
+### For live demo of the app, click here:
+[**E-Commerce Customer Intelligence – Live App**](https://ecom-insights.streamlit.app/)
 ---
 
 ## System Architecture
