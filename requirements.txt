@@ -1,10 +1,10 @@
 pandas
-numpy
+numpy==2.4.6
 sqlalchemy
 pymysql
-scikit-learn
+scikit-learn==1.9.1
 mlxtend
-joblib
+joblib==1.6.0
 statsmodels
 streamlit
 plotly
