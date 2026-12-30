@@ -25,6 +25,33 @@ An end-to-end Machine Learning and Business Intelligence system built on the **O
 
 ### For live demo of the app, click here:
 [**E-Commerce Customer Intelligence – Live App**](https://ecom-insights.streamlit.app/)
+
+---
+
+## Power BI Executive Dashboard
+
+An interactive dashboard built using Power BI Desktop and connected to the MySQL Star Schema data warehouse. It provides insights into business performance, customer behaviour, product sales, and ML models evaluation.
+
+### 1. Executive Overview
+Provides a high-level summary of business performance through revenue, orders, customer KPIs, and sales trends.
+
+![Power BI Executive Overview](images/powerbi/executive_overview.png)
+
+### 2. Customer Intelligence
+Analyses customer purchasing behaviour, RFM segmentation, and single versus repeat purchase patterns.
+
+![Power BI Customer Intelligence](images/powerbi/customer_intelligence.png)
+
+### 3. Sales & Product Analysis
+Explores product category performance, top-selling products, geographic sales distribution, and monthly revenue trends.
+
+![Power BI Sales & Product Analysis](images/powerbi/sales_product_analysis.png)
+
+### 4. Model Performance
+Presents the evaluation results of the Random Forest, Apriori, K-Means and Holt-Winters models.
+
+![Power BI Model Performance](images/powerbi/model_performance.png)
+
 ---
 
 ## System Architecture
@@ -164,7 +191,7 @@ streamlit run app/main.py
 
 # Power BI Dashboard
 # 1. Ensure MySQL Connector/NET is installed on your machine.
-# 2. Open power_bi/olist_customer_intelligence.pbix in Power BI Desktop.
+# 2. Open power_bi/customer_intelligence.pbix in Power BI Desktop.
 # 3. Connect using Server: localhost:3306, Database: olist_dw.
 # 4. Click Refresh to load live data directly from your MySQL Data Warehouse.
 ```
